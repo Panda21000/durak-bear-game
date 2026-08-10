@@ -790,12 +790,12 @@ h1 {
 
   .score-strip {
     max-width: 48vw;
-    gap: 3px;
+    gap: 2px;
   }
 
   .score-strip span {
-    padding: 5px 6px;
-    font-size: 9px;
+    padding: 4px 5px;
+    font-size: 8px;
   }
 
   .mode-picker {
@@ -811,8 +811,8 @@ h1 {
   }
 
   .opponent-card {
-    top: clamp(92px, 13.3vh, 112px);
-    width: 96px;
+    top: clamp(118px, 16.2vh, 136px);
+    width: 88px;
   }
 
   .opponent-top {
@@ -829,17 +829,17 @@ h1 {
   }
 
   .opponent-mini-hand {
-    min-height: 38px;
+    min-height: 35px;
   }
 
   .opponent-mini-hand .card {
-    width: 27px;
-    height: 38px;
-    margin-left: -19px;
+    width: 25px;
+    height: 35px;
+    margin-left: -18px;
   }
 
   .speech-wrap {
-    top: clamp(170px, 23.9vh, 202px);
+    top: clamp(200px, 25.5vh, 218px);
     width: min(60vw, 230px);
   }
 
@@ -867,7 +867,7 @@ h1 {
   }
 
   .deck-zone {
-    top: clamp(272px, 37.7vh, 318px);
+    top: clamp(286px, 36.5vh, 308px);
     left: 6px;
     width: 62px;
     gap: 6px;
@@ -915,7 +915,7 @@ h1 {
   }
 
   .table-zone {
-    top: clamp(260px, 34.6vh, 292px);
+    top: clamp(276px, 35.5vh, 300px);
     left: 70px;
     right: 6px;
     min-height: 0;
@@ -932,18 +932,18 @@ h1 {
   }
 
   .pair {
-    height: clamp(78px, 11.4vh, 96px);
+    height: clamp(72px, 9.4vh, 80px);
   }
 
   .slot {
-    width: 52px;
-    height: 72px;
+    width: 54px;
+    height: 74px;
     border-width: 1px;
   }
 
   .battlefield .card {
-    width: 50px;
-    height: 70px;
+    width: 48px;
+    height: 68px;
   }
 
   .battlefield .rank {
@@ -969,16 +969,17 @@ h1 {
   }
 
   .pair .attack-card {
-    transform: translate(-5px, -8px) rotate(-5deg);
+    transform: rotate(-2deg);
   }
 
   .pair .defense-card {
-    transform: translate(7px, 9px) rotate(8deg);
+    transform: translate(1px, 1px) rotate(2deg);
   }
 
   .controls {
+    top: clamp(468px, 60vh, 510px);
     right: 50%;
-    bottom: clamp(142px, 22vh, 186px);
+    bottom: auto;
     width: calc(100vw - 12px);
     gap: 5px;
     padding: 6px;
@@ -991,7 +992,8 @@ h1 {
   }
 
   .player-zone {
-    bottom: 4px;
+    top: clamp(528px, 69vh, 580px);
+    bottom: auto;
     width: 100vw;
     gap: 6px;
   }
@@ -1003,7 +1005,7 @@ h1 {
   }
 
   .player-hand {
-    min-height: 105px;
+    min-height: 92px;
     padding-inline: 6px;
   }
 
@@ -1017,7 +1019,7 @@ h1 {
 
   .player-hand .card {
     width: 58px;
-    height: 82px;
+    height: 80px;
   }
 
   .player-hand .rank {
