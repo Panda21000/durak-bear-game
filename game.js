@@ -166,6 +166,14 @@ const playerCatalog = [
 ];
 
 let state;
+let audioContext;
+let soundEnabled = true;
+
+try {
+  soundEnabled = window.localStorage.getItem("durakSound") !== "off";
+} catch {
+  soundEnabled = true;
+}
 
 const els = {
   gameShell: document.querySelector(".game-shell"),
@@ -184,6 +192,11 @@ const els = {
   doneButton: document.querySelector("#doneButton"),
   takeButton: document.querySelector("#takeButton"),
   tauntButton: document.querySelector("#tauntButton"),
+  menuButton: document.querySelector("#menuButton"),
+  menuBackdrop: document.querySelector("#menuBackdrop"),
+  gameMenu: document.querySelector("#gameMenu"),
+  closeMenuButton: document.querySelector("#closeMenuButton"),
+  soundToggle: document.querySelector("#soundToggle"),
   modeButtons: document.querySelectorAll(".mode-button"),
 };
 
@@ -215,6 +228,62 @@ function shuffle(cards) {
 
 function randomLine(lines) {
   return lines[Math.floor(Math.random() * lines.length)];
+}
+
+function playSound(kind = "click") {
+  if (!soundEnabled) return;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  audioContext ||= new AudioContextClass();
+
+  const patterns = {
+    click: [[240, 0.045, 0]],
+    card: [[170, 0.055, 0], [125, 0.07, 0.04]],
+    shuffle: [[150, 0.05, 0], [205, 0.05, 0.055], [175, 0.06, 0.11]],
+    taunt: [[115, 0.08, 0], [92, 0.12, 0.075]],
+    success: [[220, 0.07, 0], [330, 0.1, 0.07]],
+  };
+
+  const emit = () => {
+    const now = audioContext.currentTime;
+    (patterns[kind] || patterns.click).forEach(([frequency, duration, delay]) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = kind === "taunt" ? "sawtooth" : "triangle";
+      oscillator.frequency.setValueAtTime(frequency, now + delay);
+      gain.gain.setValueAtTime(0.0001, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + delay + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now + delay);
+      oscillator.stop(now + delay + duration + 0.01);
+    });
+  };
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume().then(emit).catch(() => {});
+  } else {
+    emit();
+  }
+}
+
+function openMenu() {
+  els.gameShell.classList.add("menu-open");
+  els.menuButton.setAttribute("aria-expanded", "true");
+  els.gameMenu.setAttribute("aria-hidden", "false");
+  els.gameMenu.inert = false;
+  playSound("click");
+  els.closeMenuButton.focus();
+}
+
+function closeMenu(returnFocus = true) {
+  els.gameShell.classList.remove("menu-open");
+  els.menuButton.setAttribute("aria-expanded", "false");
+  els.gameMenu.setAttribute("aria-hidden", "true");
+  els.gameMenu.inert = true;
+  if (returnFocus) els.menuButton.focus();
 }
 
 function currentModePlayers(mode) {
@@ -499,6 +568,7 @@ function aiAttack() {
   state.speaker = a.name;
   state.speech = randomLine(a.attack || ["Attack."]);
   state.status = `${a.name} attacks ${defender().human ? "you" : defender().name} with ${attackCard.rank}${attackCard.glyph}.`;
+  playSound("card");
   render();
   scheduleAdvance(700);
 }
@@ -518,6 +588,7 @@ function aiDefend() {
   state.speaker = d.name;
   state.speech = randomLine(d.defend || ["Defended."]);
   state.status = `${d.name} defends with ${defense.rank}${defense.glyph}.`;
+  playSound("card");
   render();
 
   if (allDefended()) {
@@ -560,6 +631,7 @@ function playerAttack(card) {
   state.status = `${defender().name} is deciding whether that was worth respecting.`;
   state.speaker = "You";
   state.speech = `You attack with ${played.rank}${played.glyph}.`;
+  playSound("card");
   render();
   scheduleAdvance(560);
 }
@@ -581,6 +653,7 @@ function playerDefend(card) {
   state.status = "You defended. The attacker may throw in another matching rank.";
   state.speaker = "You";
   state.speech = `You defend with ${played.rank}${played.glyph}.`;
+  playSound("card");
   render();
 
   if (allDefended()) {
@@ -609,6 +682,7 @@ function nudgeTable() {
   const speaker = talkers[Math.floor(Math.random() * talkers.length)];
   state.speaker = speaker.name;
   state.speech = randomLine(speaker.nudge || speaker.attack || ["Move already."]);
+  playSound("taunt");
   render();
 }
 
@@ -648,7 +722,9 @@ function render() {
   window.requestAnimationFrame(() => els.bearSpeech.classList.add("toast"));
 
   els.modeButtons.forEach((button) => {
-    button.classList.toggle("active", Number(button.dataset.mode) === state.mode);
+    const isActive = Number(button.dataset.mode) === state.mode;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
   });
 
   renderOpponents();
@@ -777,12 +853,41 @@ function renderControls() {
   els.takeButton.disabled = !(state.phase === "defend" && defender().human);
 }
 
-els.newGameButton.addEventListener("click", () => newGame(state.mode));
-els.doneButton.addEventListener("click", playerDone);
-els.takeButton.addEventListener("click", playerTake);
+els.newGameButton.addEventListener("click", () => {
+  playSound("shuffle");
+  newGame(state.mode);
+});
+els.doneButton.addEventListener("click", () => {
+  playSound("success");
+  playerDone();
+});
+els.takeButton.addEventListener("click", () => {
+  playSound("card");
+  playerTake();
+});
 els.tauntButton.addEventListener("click", nudgeTable);
 els.modeButtons.forEach((button) => {
-  button.addEventListener("click", () => newGame(Number(button.dataset.mode)));
+  button.addEventListener("click", () => {
+    playSound("shuffle");
+    newGame(Number(button.dataset.mode));
+    closeMenu();
+  });
+});
+els.menuButton.addEventListener("click", openMenu);
+els.closeMenuButton.addEventListener("click", () => closeMenu());
+els.menuBackdrop.addEventListener("click", () => closeMenu());
+els.soundToggle.checked = soundEnabled;
+els.soundToggle.addEventListener("change", () => {
+  soundEnabled = els.soundToggle.checked;
+  try {
+    window.localStorage.setItem("durakSound", soundEnabled ? "on" : "off");
+  } catch {
+    // The setting still works for this session when storage is unavailable.
+  }
+  if (soundEnabled) playSound("success");
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && els.gameShell.classList.contains("menu-open")) closeMenu();
 });
 window.addEventListener("resize", () => window.requestAnimationFrame(updatePlayerHandOverlap));
 

@@ -15,17 +15,45 @@
           <h1>DURAK</h1>
           <p id="roundLabel">Bear at the dacha</p>
         </div>
-        <div class="mode-picker" aria-label="Player count">
-          <button class="mode-button active" type="button" data-mode="2">1v1</button>
-          <button class="mode-button" type="button" data-mode="3">3 Player</button>
-          <button class="mode-button" type="button" data-mode="4">4 Player</button>
-        </div>
+        <button id="menuButton" class="menu-button" type="button" aria-controls="gameMenu" aria-expanded="false" aria-label="Open game menu">&#9776;</button>
         <div class="score-strip" aria-label="Game status">
           <span id="deckCount">Deck 0</span>
           <span id="trumpLabel">Trump ?</span>
           <span id="discardCount">Discard 0</span>
         </div>
       </header>
+
+      <button id="menuBackdrop" class="menu-backdrop" type="button" aria-label="Close game menu" tabindex="-1"></button>
+      <aside id="gameMenu" class="game-menu" aria-hidden="true" aria-label="Game menu" inert>
+        <div class="menu-heading">
+          <div>
+            <p class="menu-kicker">Dacha table</p>
+            <h2>Game Menu</h2>
+          </div>
+          <button id="closeMenuButton" class="close-menu-button" type="button" aria-label="Close game menu">&times;</button>
+        </div>
+
+        <section class="menu-section" aria-labelledby="playersHeading">
+          <h3 id="playersHeading">Players</h3>
+          <div class="mode-picker" aria-label="Player count">
+            <button class="mode-button active" type="button" data-mode="2" aria-pressed="true"><span>1v1</span><small>Bear</small></button>
+            <button class="mode-button" type="button" data-mode="3" aria-pressed="false"><span>3 Player</span><small>Putin + Bear</small></button>
+            <button class="mode-button" type="button" data-mode="4" aria-pressed="false"><span>4 Player</span><small>Putin + Zlata + Bear</small></button>
+          </div>
+        </section>
+
+        <section class="menu-section" aria-labelledby="audioHeading">
+          <h3 id="audioHeading">Audio</h3>
+          <label class="setting-row" for="soundToggle">
+            <span>
+              <strong>Sound effects</strong>
+              <small>Cards, controls, and table cues</small>
+            </span>
+            <input id="soundToggle" type="checkbox" checked />
+            <span class="toggle-track" aria-hidden="true"><span></span></span>
+          </label>
+        </section>
+      </aside>
 
       <section class="opponent-zone" aria-label="Computer opponents">
         <div id="opponentRow" class="opponent-row"></div>
