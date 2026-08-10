@@ -1,0 +1,1061 @@
+:root {
+  --felt: #0e5422;
+  --felt-dark: #082d17;
+  --gold: #d7a63d;
+  --gold-soft: #f2d27b;
+  --red: #8f1716;
+  --red-bright: #d13d32;
+  --wood: #2b160d;
+  --ink: #1b130d;
+  --cream: #fff2ce;
+  --muted: rgba(255, 235, 185, 0.72);
+  --panel: rgba(43, 18, 8, 0.82);
+  --shadow: rgba(0, 0, 0, 0.45);
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #130c08;
+  color: var(--cream);
+}
+
+button {
+  font: 700 15px/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0;
+  touch-action: manipulation;
+}
+
+.game-shell {
+  --scene-image: url("./assets/dacha-bear-table.png");
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #0b3417;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32)),
+    var(--scene-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}
+
+.game-shell[data-mode="3"] {
+  --scene-image: url("./assets/dacha-three-player.png");
+}
+
+.game-shell[data-mode="4"] {
+  --scene-image: url("./assets/exec-c88cd9d2-94d2-48bd-9542-de83d1306af7.png");
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 52% 64%, rgba(0, 0, 0, 0) 0 32%, rgba(0, 0, 0, 0.22) 58%, rgba(0, 0, 0, 0.48) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.18));
+}
+
+.topbar {
+  position: absolute;
+  z-index: 3;
+  top: clamp(10px, 2vh, 20px);
+  left: clamp(12px, 2vw, 28px);
+  right: clamp(12px, 2vw, 28px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.mode-picker {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(242, 210, 123, 0.42);
+  border-radius: 8px;
+  background: rgba(28, 13, 8, 0.7);
+  pointer-events: auto;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+.mode-button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(242, 210, 123, 0.46);
+  border-radius: 7px;
+  background: rgba(72, 27, 14, 0.84);
+  color: var(--muted);
+  cursor: pointer;
+  text-transform: uppercase;
+  font: 900 11px/1 system-ui, sans-serif;
+}
+
+.mode-button:hover,
+.mode-button.active {
+  background: linear-gradient(180deg, #b72f22, #75160f);
+  color: var(--cream);
+  border-color: rgba(255, 226, 142, 0.88);
+}
+
+h1 {
+  margin: 0;
+  color: var(--gold-soft);
+  font-size: clamp(34px, 5vw, 78px);
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-shadow: 0 4px 0 #5f1711, 0 7px 22px var(--shadow);
+}
+
+#roundLabel {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font: 700 clamp(12px, 1.5vw, 17px) / 1.2 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.score-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 48vw;
+}
+
+.score-strip span,
+.bear-mood,
+.status-text {
+  border: 1px solid rgba(242, 210, 123, 0.46);
+  border-radius: 8px;
+  background: rgba(28, 13, 8, 0.72);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+.score-strip span {
+  padding: 8px 11px;
+  color: var(--gold-soft);
+  font: 800 12px/1.1 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.opponent-zone {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.opponent-row {
+  position: absolute;
+  inset: 0;
+}
+
+.opponent-card {
+  position: absolute;
+  top: clamp(270px, 35vh, 354px);
+  left: 50%;
+  width: clamp(112px, 11vw, 154px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.game-shell[data-mode="2"] .opponent-card[data-player="bear"] {
+  left: 68%;
+}
+
+.game-shell[data-mode="3"] .opponent-card[data-player="putin"] {
+  left: 31%;
+}
+
+.game-shell[data-mode="3"] .opponent-card[data-player="bear"] {
+  left: 68%;
+}
+
+.game-shell[data-mode="4"] .opponent-card[data-player="putin"] {
+  left: 28%;
+}
+
+.game-shell[data-mode="4"] .opponent-card[data-player="zlata"] {
+  left: 50%;
+}
+
+.game-shell[data-mode="4"] .opponent-card[data-player="bear"] {
+  left: 72%;
+}
+
+.opponent-top {
+  position: relative;
+  z-index: 2;
+  order: 2;
+  min-width: 100%;
+  margin-top: -8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(242, 210, 123, 0.62);
+  border-radius: 7px;
+  background: rgba(31, 13, 7, 0.88);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+  text-align: center;
+}
+
+.opponent-card.active-turn .opponent-top {
+  border-color: rgba(255, 225, 132, 0.96);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(209, 61, 50, 0.82);
+}
+
+.portrait {
+  display: none;
+}
+
+.portrait.bear {
+  display: grid;
+  place-items: center;
+  color: #211209;
+  background: linear-gradient(145deg, #d59645, #5a2d16);
+  font: 900 27px/1 system-ui, sans-serif;
+}
+
+.portrait.bear::before {
+  content: "B";
+}
+
+.portrait.putin,
+.portrait.zlata {
+  background-image: url("./assets/opponents-putin-zlata.png");
+  background-size: 200% 100%;
+}
+
+.portrait.putin {
+  background-position: left center;
+}
+
+.portrait.zlata {
+  background-position: right center;
+}
+
+.opponent-name {
+  color: var(--gold-soft);
+  font: 900 13px/1.05 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.opponent-role {
+  margin-top: 3px;
+  color: var(--muted);
+  font: 800 9px/1.1 system-ui, sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.opponent-mini-hand {
+  order: 1;
+  display: flex;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 0;
+}
+
+.speech-wrap {
+  position: absolute;
+  top: clamp(108px, 13vh, 132px);
+  left: clamp(14px, 1.8vw, 28px);
+  width: min(22vw, 278px);
+  min-width: 190px;
+  transform: rotate(-1.5deg);
+}
+
+.bear-mood {
+  display: inline-block;
+  margin: 0 0 5px 10px;
+  padding: 4px 8px;
+  color: var(--gold-soft);
+  font: 800 10px/1 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.speech {
+  position: relative;
+  min-height: 56px;
+  padding: 11px 14px;
+  border: 2px solid #8f5d20;
+  border-radius: 14px 14px 14px 6px;
+  background: rgba(255, 239, 202, 0.94);
+  color: #29170d;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
+  font: 800 clamp(13px, 1.25vw, 18px) / 1.18 Georgia, "Times New Roman", serif;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: -13px;
+  width: 20px;
+  height: 17px;
+  background: inherit;
+  border-right: 2px solid #8f5d20;
+  border-bottom: 2px solid #8f5d20;
+  transform: skewX(-27deg) rotate(16deg);
+}
+
+.deck-zone {
+  position: absolute;
+  z-index: 3;
+  left: clamp(16px, 4vw, 70px);
+  top: 49vh;
+  width: clamp(92px, 10vw, 140px);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.deck-stack {
+  position: relative;
+  width: 76px;
+  height: 98px;
+}
+
+.deck-stack .card {
+  position: absolute;
+}
+
+.deck-stack .layer-two {
+  transform: translate(6px, 5px) rotate(2deg);
+}
+
+.trump-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.table-zone {
+  position: absolute;
+  z-index: 2;
+  left: clamp(148px, 14vw, 230px);
+  right: clamp(150px, 17vw, 285px);
+  top: 47vh;
+  min-height: 190px;
+  display: grid;
+  grid-template-rows: 24px minmax(112px, 1fr) 24px;
+  align-items: center;
+}
+
+.table-label {
+  justify-self: center;
+  color: rgba(246, 209, 105, 0.86);
+  font: 900 14px/1 system-ui, sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.battlefield {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(74px, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+  align-items: center;
+}
+
+.pair {
+  position: relative;
+  height: clamp(116px, 16vh, 164px);
+  display: grid;
+  place-items: center;
+}
+
+.slot {
+  position: absolute;
+  width: clamp(66px, 7vw, 92px);
+  height: clamp(90px, 9.8vw, 126px);
+  border: 2px solid rgba(229, 179, 72, 0.62);
+  border-radius: 8px;
+  background: rgba(10, 68, 28, 0.34);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22);
+}
+
+.pair .attack-card {
+  transform: translate(-10px, -16px) rotate(-5deg);
+}
+
+.pair .defense-card {
+  transform: translate(14px, 18px) rotate(9deg);
+}
+
+.controls {
+  position: absolute;
+  z-index: 4;
+  right: clamp(12px, 2.4vw, 36px);
+  top: 43vh;
+  width: clamp(118px, 13vw, 180px);
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(242, 210, 123, 0.45);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(105, 21, 17, 0.82), rgba(48, 19, 8, 0.88)),
+    repeating-linear-gradient(45deg, rgba(242, 210, 123, 0.08) 0 4px, rgba(0, 0, 0, 0) 4px 12px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.controls button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 226, 142, 0.8);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b72f22, #75160f);
+  color: var(--cream);
+  cursor: pointer;
+  text-shadow: 0 1px 2px #000;
+  box-shadow: inset 0 0 0 2px rgba(55, 15, 8, 0.5), 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.controls button:hover:not(:disabled),
+.card.playable:hover {
+  filter: brightness(1.1);
+  transform: translateY(-4px);
+}
+
+.controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.controls #takeButton {
+  background: linear-gradient(180deg, #226f88, #143e56);
+}
+
+.controls #doneButton {
+  background: linear-gradient(180deg, #2d7834, #164819);
+}
+
+.player-zone {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(10px, 1.9vh, 24px);
+  width: min(94vw, 1120px);
+  transform: translateX(-50%);
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.status-text {
+  max-width: min(86vw, 820px);
+  padding: 9px 13px;
+  color: var(--cream);
+  font: 800 clamp(13px, 1.5vw, 17px) / 1.25 system-ui, sans-serif;
+  text-align: center;
+}
+
+.player-hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  min-height: clamp(118px, 21vh, 184px);
+  padding-inline: 10px;
+}
+
+.card {
+  position: relative;
+  width: clamp(62px, 7vw, 92px);
+  height: clamp(88px, 9.8vw, 128px);
+  flex: 0 0 auto;
+  border: 1px solid #5b4228;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fff8e7, #ead7ae);
+  color: #16110d;
+  box-shadow: 0 9px 17px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+  user-select: none;
+}
+
+.player-hand .card {
+  margin-left: clamp(-18px, -1.7vw, -8px);
+  cursor: default;
+}
+
+.player-hand .card:first-child {
+  margin-left: 0;
+}
+
+.card.playable {
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.44), 0 0 0 2px rgba(242, 210, 123, 0.6);
+}
+
+.card.unplayable {
+  opacity: 0.58;
+}
+
+.rank {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font: 900 clamp(18px, 2.2vw, 29px) / 0.9 Georgia, "Times New Roman", serif;
+}
+
+.suit {
+  position: absolute;
+  top: 30px;
+  left: 9px;
+  font-size: clamp(17px, 2vw, 25px);
+}
+
+.big-suit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(30px, 4.3vw, 54px);
+}
+
+.corner {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  transform: rotate(180deg);
+  font: 900 clamp(16px, 1.9vw, 25px) / 0.9 Georgia, "Times New Roman", serif;
+}
+
+.red-card {
+  color: #ae1c1c;
+}
+
+.black-card {
+  color: #16110d;
+}
+
+.card.back {
+  overflow: hidden;
+  border-color: #edcf72;
+  background:
+    radial-gradient(circle, rgba(244, 202, 80, 0.9) 0 4px, transparent 5px),
+    repeating-linear-gradient(45deg, rgba(255, 226, 132, 0.2) 0 5px, transparent 5px 12px),
+    linear-gradient(145deg, #a91e18, #4e0d0a);
+}
+
+.card.back::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px solid rgba(255, 221, 121, 0.82);
+  border-radius: 6px;
+}
+
+.card.mini {
+  width: clamp(56px, 6vw, 72px);
+  height: clamp(78px, 8vw, 98px);
+}
+
+.trump-note {
+  color: var(--gold-soft);
+  font: 900 12px/1 system-ui, sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px #000;
+}
+
+.opponent-mini-hand .card {
+  width: clamp(34px, 3vw, 46px);
+  height: clamp(48px, 4.2vw, 64px);
+  margin-left: clamp(-26px, -1.9vw, -19px);
+  transform: rotate(var(--tilt));
+}
+
+.opponent-mini-hand .card:first-child {
+  margin-left: 0;
+}
+
+.toast {
+  animation: pop 240ms ease both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 820px) {
+  body {
+    overflow: auto;
+    overflow-x: hidden;
+  }
+
+  .game-shell {
+    min-height: 844px;
+    background-position: 57% center;
+  }
+
+  .game-shell[data-mode="3"],
+  .game-shell[data-mode="4"] {
+    background-position: center, center top;
+    background-size: 100% 100%, 100% auto;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .score-strip {
+    max-width: 46vw;
+    gap: 4px;
+  }
+
+  .score-strip span {
+    padding: 6px 7px;
+    font-size: 10px;
+  }
+
+  .mode-picker {
+    position: absolute;
+    top: 58px;
+    left: 0;
+    padding: 4px;
+  }
+
+  .mode-button {
+    min-height: 28px;
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .opponent-zone {
+    inset: 0;
+    height: auto;
+  }
+
+  .opponent-row {
+    inset: 0;
+    width: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .opponent-card {
+    top: 148px;
+    width: 104px;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .game-shell[data-mode="3"] .opponent-card[data-player="putin"] {
+    left: 29%;
+  }
+
+  .game-shell[data-mode="3"] .opponent-card[data-player="bear"] {
+    left: 71%;
+  }
+
+  .game-shell[data-mode="4"] .opponent-card[data-player="putin"] {
+    left: 20%;
+  }
+
+  .game-shell[data-mode="4"] .opponent-card[data-player="zlata"] {
+    left: 50%;
+  }
+
+  .game-shell[data-mode="4"] .opponent-card[data-player="bear"] {
+    left: 80%;
+  }
+
+  .opponent-top {
+    margin-top: -6px;
+    padding: 5px 6px;
+  }
+
+  .opponent-name {
+    font-size: 10px;
+  }
+
+  .opponent-role {
+    font-size: 8px;
+  }
+
+  .opponent-mini-hand {
+    min-height: 43px;
+    margin-top: 0;
+  }
+
+  .opponent-mini-hand .card {
+    width: 30px;
+    height: 43px;
+    margin-left: -21px;
+  }
+
+  .speech-wrap {
+    top: 232px;
+    right: auto;
+    left: 50%;
+    width: min(62vw, 238px);
+    min-width: 0;
+    transform: translateX(-50%) rotate(-1deg);
+  }
+
+  .bear-mood {
+    max-width: 100%;
+    margin-left: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .speech {
+    min-height: 52px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .deck-zone {
+    left: 12px;
+    top: 360px;
+  }
+
+  .table-zone {
+    left: 92px;
+    right: 16px;
+    top: 326px;
+  }
+
+  .battlefield {
+    grid-template-columns: repeat(3, minmax(62px, 1fr));
+    gap: 8px;
+  }
+
+  .controls {
+    top: auto;
+    right: 50%;
+    bottom: 236px;
+    width: min(92vw, 430px);
+    transform: translateX(50%);
+    grid-template-columns: repeat(4, 1fr);
+    padding: 9px;
+  }
+
+  .controls button {
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .player-zone {
+    bottom: 8px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .game-shell,
+  .game-shell[data-mode="3"],
+  .game-shell[data-mode="4"] {
+    min-height: max(100svh, 667px);
+    background-position: center, center top;
+    background-size: 100% 100%, 100% auto;
+  }
+
+  .topbar {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  #roundLabel {
+    max-width: 45vw;
+    margin-top: 5px;
+    font-size: 10px;
+  }
+
+  .score-strip {
+    max-width: 48vw;
+    gap: 3px;
+  }
+
+  .score-strip span {
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+
+  .mode-picker {
+    top: 48px;
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .mode-button {
+    min-height: 30px;
+    padding: 0 6px;
+    font-size: 8px;
+  }
+
+  .opponent-card {
+    top: clamp(92px, 13.3vh, 112px);
+    width: 96px;
+  }
+
+  .opponent-top {
+    margin-top: -5px;
+    padding: 4px 5px;
+  }
+
+  .opponent-name {
+    font-size: 9px;
+  }
+
+  .opponent-role {
+    font-size: 7px;
+  }
+
+  .opponent-mini-hand {
+    min-height: 38px;
+  }
+
+  .opponent-mini-hand .card {
+    width: 27px;
+    height: 38px;
+    margin-left: -19px;
+  }
+
+  .speech-wrap {
+    top: clamp(170px, 23.9vh, 202px);
+    width: min(60vw, 230px);
+  }
+
+  .bear-mood {
+    margin: 0 0 4px 7px;
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+
+  .speech {
+    min-height: 48px;
+    padding: 8px 10px;
+    border-width: 1px;
+    border-radius: 12px 12px 12px 5px;
+    font-size: 12px;
+    line-height: 1.16;
+  }
+
+  .speech::after {
+    right: 15px;
+    bottom: -10px;
+    width: 16px;
+    height: 14px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .deck-zone {
+    top: clamp(272px, 37.7vh, 318px);
+    left: 6px;
+    width: 62px;
+    gap: 6px;
+  }
+
+  .deck-stack {
+    width: 48px;
+    height: 67px;
+  }
+
+  .deck-zone .card,
+  .trump-card .card {
+    width: 48px;
+    height: 67px;
+  }
+
+  .deck-zone .rank,
+  .trump-card .rank {
+    top: 5px;
+    left: 6px;
+    font-size: 15px;
+  }
+
+  .deck-zone .suit,
+  .trump-card .suit {
+    top: 23px;
+    left: 7px;
+    font-size: 14px;
+  }
+
+  .deck-zone .big-suit,
+  .trump-card .big-suit {
+    font-size: 24px;
+  }
+
+  .deck-zone .corner,
+  .trump-card .corner {
+    right: 6px;
+    bottom: 5px;
+    font-size: 14px;
+  }
+
+  .trump-note {
+    font-size: 9px;
+  }
+
+  .table-zone {
+    top: clamp(260px, 34.6vh, 292px);
+    left: 70px;
+    right: 6px;
+    min-height: 0;
+    grid-template-rows: 18px auto 18px;
+  }
+
+  .table-label {
+    font-size: 10px;
+  }
+
+  .battlefield {
+    grid-template-columns: repeat(3, minmax(58px, 1fr));
+    gap: 4px 6px;
+  }
+
+  .pair {
+    height: clamp(78px, 11.4vh, 96px);
+  }
+
+  .slot {
+    width: 52px;
+    height: 72px;
+    border-width: 1px;
+  }
+
+  .battlefield .card {
+    width: 50px;
+    height: 70px;
+  }
+
+  .battlefield .rank {
+    top: 5px;
+    left: 6px;
+    font-size: 15px;
+  }
+
+  .battlefield .suit {
+    top: 23px;
+    left: 7px;
+    font-size: 14px;
+  }
+
+  .battlefield .big-suit {
+    font-size: 24px;
+  }
+
+  .battlefield .corner {
+    right: 6px;
+    bottom: 5px;
+    font-size: 14px;
+  }
+
+  .pair .attack-card {
+    transform: translate(-5px, -8px) rotate(-5deg);
+  }
+
+  .pair .defense-card {
+    transform: translate(7px, 9px) rotate(8deg);
+  }
+
+  .controls {
+    right: 50%;
+    bottom: clamp(142px, 22vh, 186px);
+    width: calc(100vw - 12px);
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .controls button {
+    min-height: 42px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+
+  .player-zone {
+    bottom: 4px;
+    width: 100vw;
+    gap: 6px;
+  }
+
+  .status-text {
+    max-width: 94vw;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .player-hand {
+    min-height: 105px;
+    padding-inline: 6px;
+  }
+
+  .player-hand .card {
+    margin-left: var(--hand-overlap, -18px);
+  }
+
+  .player-hand .card:first-child {
+    margin-left: 0;
+  }
+
+  .player-hand .card {
+    width: 58px;
+    height: 82px;
+  }
+
+  .player-hand .rank {
+    top: 6px;
+    left: 7px;
+    font-size: 17px;
+  }
+
+  .player-hand .suit {
+    top: 26px;
+    left: 8px;
+    font-size: 16px;
+  }
+
+  .player-hand .big-suit {
+    font-size: 29px;
+  }
+
+  .player-hand .corner {
+    right: 7px;
+    bottom: 6px;
+    font-size: 16px;
+  }
+}
+
+@media (hover: none) {
+  .controls button:hover:not(:disabled),
+  .card.playable:hover {
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

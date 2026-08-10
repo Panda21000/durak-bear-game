@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Durak: Bear at the Dacha</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Russian Durak card game">
+      <div class="shade"></div>
+
+      <header class="topbar">
+        <div>
+          <h1>DURAK</h1>
+          <p id="roundLabel">Bear at the dacha</p>
+        </div>
+        <div class="mode-picker" aria-label="Player count">
+          <button class="mode-button active" type="button" data-mode="2">1v1</button>
+          <button class="mode-button" type="button" data-mode="3">3 Player</button>
+          <button class="mode-button" type="button" data-mode="4">4 Player</button>
+        </div>
+        <div class="score-strip" aria-label="Game status">
+          <span id="deckCount">Deck 0</span>
+          <span id="trumpLabel">Trump ?</span>
+          <span id="discardCount">Discard 0</span>
+        </div>
+      </header>
+
+      <section class="opponent-zone" aria-label="Computer opponents">
+        <div id="opponentRow" class="opponent-row"></div>
+        <div class="speech-wrap">
+          <div id="bearMood" class="bear-mood">стол говорит</div>
+          <div id="bearSpeech" class="speech">Ну что, готов проиграть?</div>
+        </div>
+      </section>
+
+      <section class="deck-zone" aria-label="Draw pile and trump">
+        <div class="deck-stack" aria-hidden="true">
+          <div class="card back mini"></div>
+          <div class="card back mini layer-two"></div>
+        </div>
+        <div id="trumpCard" class="trump-card"></div>
+      </section>
+
+      <section class="table-zone" aria-live="polite">
+        <div class="table-label attack-label">Attack</div>
+        <div id="battlefield" class="battlefield"></div>
+        <div class="table-label defend-label">Defend</div>
+      </section>
+
+      <aside class="controls" aria-label="Game controls">
+        <button id="newGameButton" type="button">New Game</button>
+        <button id="doneButton" type="button">Done</button>
+        <button id="takeButton" type="button">Take</button>
+        <button id="tauntButton" type="button">Talk Shit</button>
+      </aside>
+
+      <footer class="player-zone">
+        <div id="statusText" class="status-text">Select a card to attack.</div>
+        <div id="playerHand" class="player-hand" aria-label="Your hand"></div>
+      </footer>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
